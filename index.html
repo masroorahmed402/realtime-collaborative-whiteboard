@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Real-Time Whiteboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="joinScreen" class="join-screen">
+    <h1>Real-Time Whiteboard</h1>
+    <p>Create or join a room to collaborate.</p>
+
+    <input id="roomInput" placeholder="Enter room name">
+    <button id="joinBtn">Join Room</button>
+  </div>
+
+  <div id="whiteboardScreen" class="whiteboard-screen hidden">
+    <h2>Real-Time Whiteboard</h2>
+    <p id="roomName"></p>
+    <p id="userCount">Users in room: 1</p>
+
+    <div class="toolbar">
+      <input type="color" id="colorPicker" value="#000000">
+      <input type="range" id="brushSize" min="1" max="20" value="4">
+      <button id="undoBtn">Undo</button>
+      <button id="clearBtn">Clear</button>
+      <button id="saveBtn">Download</button>
+    </div>
+
+    <canvas id="whiteboard"></canvas>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
